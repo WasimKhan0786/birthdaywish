@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎀 Happy Birthday, Beautiful! 🎀</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Welcome Page -->
+    <div class="page active" id="welcome-page">
+        <div class="stars">
+            <div class="star star-1">⭐</div>
+            <div class="star star-2">⭐</div>
+            <div class="star star-3">⭐</div>
+            <div class="star star-4">⭐</div>
+            <div class="star star-5">⭐</div>
+        </div>
+        
+        <div class="welcome-content">
+            <h1 class="welcome-title">🎀 Happy Birthday! 🎀</h1>
+            <p class="welcome-subtitle">A special surprise awaits you...</p>
+            <div class="floating-hearts">
+                <div class="heart heart-1">💖</div>
+                <div class="heart heart-2">💕</div>
+                <div class="heart heart-3">💗</div>
+            </div>
+            <button class="begin-btn" onclick="nextPage('memories-page')">
+                <i class="fas fa-magic"></i> Begin Your Surprise
+            </button>
+        </div>
+    </div>
+
+    <!-- Memories Page -->
+    <div class="page" id="memories-page">
+        <div class="page-header">
+            <h2 class="page-title">🪞 Mirror of Memories 🪞</h2>
+            <p class="page-subtitle">Every moment with you is precious...</p>
+        </div>
+        
+        <div class="memories-lock-overlay" id="memories-lock">
+            <div class="lock-card" onclick="unlockMemories()">
+                <div class="lock-hearts">❤️❤️</div>
+                <div class="lock-text">Click to unlock memories</div>
+            </div>
+        </div>
+        
+        <div class="carousel-container" id="memories-gallery" style="display:none;">
+            <button class="carousel-btn prev-btn" onclick="prevMemory()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <div class="carousel-track">
+                <div class="memory-card active" onclick="downloadMemory(1)">
+                    <div class="memory-placeholder">
+                        <img src="image/WhatsApp Image 2025-08-04 at 2.20.08 PM.jpeg" alt="Memory 1" class="memory-img"/>
+                        <div class="memory-caption">This smile... my forever favorite</div>
+                    </div>
+                </div>
+                
+                <div class="memory-card" onclick="downloadMemory(2)">
+                    <div class="memory-placeholder">
+                        <img src="image/WhatsApp Image 2025-08-04 at 2.20.09 PM (1).jpeg" alt="Memory 2" class="memory-img"/>
+                        <div class="memory-caption">Every moment with you is magical</div>
+                    </div>
+                </div>
+                
+                <div class="memory-card" onclick="downloadMemory(3)">
+                    <div class="memory-placeholder">
+                        <img src="image/WhatsApp Image 2025-08-04 at 2.20.09 PM.jpeg" alt="Memory 3" class="memory-img"/>
+                        <div class="memory-caption">You make every day special</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-btn next-btn" onclick="nextMemory()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        
+        <div class="navigation-buttons">
+            <button class="nav-btn prev-btn" onclick="prevPage()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="nav-btn next-btn" onclick="nextPage('celebration-page')">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Celebration Page -->
+    <div class="page" id="celebration-page">
+        <div class="celebration-content">
+            <h2 class="celebration-title">🎉 Let's Celebrate! 🎉</h2>
+            <div class="celebration-message">
+                <p>Today is all about YOU!</p>
+                <p>Let's make this day unforgettable!</p>
+            </div>
+            
+            <div class="balloons-container">
+                <div class="balloon balloon-1">🎈</div>
+                <div class="balloon balloon-2">🎈</div>
+                <div class="balloon balloon-3">🎈</div>
+                <div class="balloon balloon-4">🎈</div>
+                <div class="balloon balloon-5">🎈</div>
+            </div>
+            
+            <button class="celebrate-btn" onclick="showCakeCutting()">
+                <i class="fas fa-birthday-cake"></i> Celebrate Now!
+            </button>
+        </div>
+        
+        <!-- Cake Cutting Overlay -->
+        <div class="cake-cutting-overlay" id="cake-cutting-overlay" style="display: none;">
+            <div class="cake-cutting-container">
+                <h3 class="cake-title">🎂 Cut Your Birthday Cake! 🎂</h3>
+                <div class="knife-container">
+                    <div class="virtual-knife" id="virtual-knife">
+                        🔪
+                    </div>
+                    <p class="knife-instruction">Drag the knife to cut the cake! 🔪</p>
+                    <button class="test-cut-btn" onclick="cutCake()" style="background: #ff6b6b; color: white; padding: 10px 20px; border: none; border-radius: 10px; margin-top: 10px; cursor: pointer;">
+                        🎂  Cut Cake
+                    </button>
+                </div>
+                <div class="interactive-cake" id="interactive-cake">
+                    <div class="cake-layer cake-bottom-layer"></div>
+                    <div class="cake-layer cake-middle-layer"></div>
+                    <div class="cake-layer cake-top-layer"></div>
+                    <div class="candle-container">
+                        <div class="candle"></div>
+                        <div class="flame"></div>
+                    </div>
+                    <div class="cake-cut-line" id="cake-cut-line"></div>
+                </div>
+                <button class="close-cake-btn" onclick="closeCakeCutting()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+        
+        <div class="confetti-container" id="confetti-container"></div>
+        
+        <div class="navigation-buttons">
+            <button class="nav-btn prev-btn" onclick="prevPage()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="nav-btn next-btn" onclick="nextPage('lights-page')">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Lights Page -->
+    <div class="page" id="lights-page">
+        <div class="page-header">
+            <h2 class="page-title">✨ Light Up My Life ✨</h2>
+            <p class="page-subtitle">Click to create magic...</p>
+        </div>
+        
+        <div class="lights-container">
+            <div class="light light-1" onclick="toggleLight(this)">💡</div>
+            <div class="light light-2" onclick="toggleLight(this)">💡</div>
+            <div class="light light-3" onclick="toggleLight(this)">💡</div>
+            <div class="light light-4" onclick="toggleLight(this)">💡</div>
+            <div class="light light-5" onclick="toggleLight(this)">💡</div>
+            <div class="light light-6" onclick="toggleLight(this)">💡</div>
+        </div>
+        
+        <div class="light-message">
+            <p>Each light represents a wish for you...</p>
+            <p>Click them all to see the magic!</p>
+        </div>
+        
+        <!-- Video Overlay for when all lights are lit -->
+        <div class="video-overlay" id="video-overlay" style="display: none;">
+            <div class="video-container">
+                <video id="magic-video" controls preload="metadata">
+                    <source src="chand.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-message">
+                    <h3>🎉 Magic Unlocked! 🎉</h3>
+                    <p>Your wishes have come true! Enjoy this special moment...</p>
+                </div>
+                <button class="close-video-btn" onclick="closeVideoOverlay()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons">
+            <button class="nav-btn prev-btn" onclick="prevPage()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="nav-btn next-btn" onclick="nextPage('message-page')">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Message Page -->
+    <div class="page" id="message-page">
+        <div class="message-container">
+            <div class="message-border">
+                <h2 class="message-title">💝 A Special Message For You 💝</h2>
+                <div class="message-content">
+                    <div class="typing-container">
+                        <div class="typing-text" id="typing-text"></div>
+                        <div class="typing-cursor" id="typing-cursor">|</div>
+                    </div>
+                </div>
+                <div class="message-footer">
+                    <p>With all my love and best wishes</p>
+                    <div class="signature">❤️</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background Music -->
+        <audio id="background-music" loop>
+            <source src="soft-music.mp3" type="audio/mpeg">
+        </audio>
+        
+        <!-- Music Controls -->
+        <div class="music-controls">
+            <button class="music-btn" id="play-music-btn" onclick="toggleMusic()">
+                <i class="fas fa-play"></i> Play Music
+            </button>
+        </div>
+        
+        <div class="floating-elements">
+            <div class="floating-heart">💖</div>
+            <div class="floating-star">⭐</div>
+            <div class="floating-butterfly">🦋</div>
+            <div class="floating-heart">💕</div>
+            <div class="floating-star">✨</div>
+            <div class="floating-butterfly">🌸</div>
+        </div>
+        
+        <div class="navigation-buttons">
+            <button class="nav-btn prev-btn" onclick="prevPage()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="nav-btn home-btn" onclick="goHome()">
+                <i class="fas fa-home"></i> Start Over
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
